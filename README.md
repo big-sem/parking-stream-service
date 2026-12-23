@@ -58,3 +58,15 @@ curl https://stream.open-spot.ai/mediamtx-api/v3/paths/list
 
 ---
 
+
+## 5. Deploy stack
+
+```bash
+docker context create sem-ops-2 --docker "host=ssh://root@174.138.31.158"
+```
+
+```bash
+docker context use sem-ops-2
+export DOCKER_API_VERSION=1.43
+docker stack deploy --with-registry-auth -c docker-compose.prod.yml stream-open-spot-prod
+```

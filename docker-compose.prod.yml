@@ -1,0 +1,71 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    environment:
+      MTX_API: "yes"
+      MTX_APIADDRESS: ":9997"
+      MTX_RTMP: "yes"
+      MTX_RTMPADDRESS: ":1935"
+      MTX_HLS: "yes"
+      MTX_HLSADDRESS: ":8888"
+      MTX_PLAYBACK: "yes"
+      MTX_PLAYBACKADDRESS: ":9996"
+      MTX_PATHDEFAULTS_RECORD: "yes"
+      MTX_PATHDEFAULTS_RECORDPATH: /recordings/%path/%Y-%m-%d_%H-%M-%S-%f
+      MTX_PATHDEFAULTS_RECORDFORMAT: fmp4
+      MTX_PATHDEFAULTS_RECORDSEGMENTDURATION: 30m
+      MTX_PATHDEFAULTS_RECORDDELETEAFTER: 168h
+    volumes:
+      - recordings:/recordings
+    ports:
+      - target: 1935
+        published: 1935
+        protocol: tcp
+        mode: ingress
+    networks:
+      - stream-net
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+        delay: 5s
+
+  caddy:
+    image: caddy:alpine
+    environment:
+      STREAM_DOMAIN: stream.iqparkingg.clix.mn
+    ports:
+      - target: 80
+        published: 80
+        protocol: tcp
+        mode: ingress
+      - target: 443
+        published: 443
+        protocol: tcp
+        mode: ingress
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    networks:
+      - stream-net
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+        delay: 5s
+
+networks:
+  stream-net:
+    driver: overlay
+
+volumes:
+  recordings:
+  caddy_data:
+  caddy_config:
+
+configs:
+  caddyfile:
+    file: ./Caddyfile
