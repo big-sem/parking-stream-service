@@ -1,0 +1,43 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    container_name: mediamtx
+    restart: unless-stopped
+    environment:
+      - MTX_API=yes
+      - MTX_APIADDRESS=:9997
+      - MTX_RTMP=yes
+      - MTX_RTMPADDRESS=:1935
+      - MTX_HLS=yes
+      - MTX_HLSADDRESS=:8888
+      - MTX_HLSALLOWORIGIN=*
+    ports:
+      - "1935:1935"
+    networks:
+      - stream-net
+
+  caddy:
+    image: caddy:alpine
+    container_name: stream-caddy
+    restart: unless-stopped
+    environment:
+      - STREAM_DOMAIN=${STREAM_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - mediamtx
+    networks:
+      - stream-net
+
+networks:
+  stream-net:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:

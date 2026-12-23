@@ -1,0 +1,9 @@
+{$STREAM_DOMAIN} {
+	handle_path /mediamtx-api/* {
+		reverse_proxy mediamtx:9997
+	}
+
+	handle {
+		reverse_proxy mediamtx:8888
+	}
+}
