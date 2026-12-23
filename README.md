@@ -4,8 +4,8 @@
 ## Архитектур
 
 
-- **MediaMTX**: Камераас `1935` портоор RTMP stream хүлээн авч HLS болгон хувиргана.
-- **Caddy**: Let's Encrypt-ээр автоматаар SSL сертификат авч `https://<STREAM_DOMAIN>` дээр HLS болон `/mediamtx-api/*` замыг прокси хийнэ.
+- **MediaMTX**: Камераас `1935` портоор RTMP stream хүлээн авч HLS болгон хувиргана. Мөн `fmp4` форматаар `./recordings` хавтсанд 7 хоног (`168h`) бичлэг хадгалж, хуучныг нь автоматаар устгана (`Playback` сервер `9996` порт дээр ажиллана).
+- **Caddy**: Let's Encrypt-ээр автоматаар SSL сертификат авч `https://<STREAM_DOMAIN>` дээр HLS (`/*`), MediaMTX API (`/mediamtx-api/*`), болон Playback (`/playback/*`) замуудыг прокси хийнэ.
 
 ---
 

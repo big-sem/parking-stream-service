@@ -11,6 +11,16 @@ services:
       - MTX_HLS=yes
       - MTX_HLSADDRESS=:8888
       - MTX_HLSALLOWORIGIN=*
+      - MTX_PLAYBACK=yes
+      - MTX_PLAYBACKADDRESS=:9996
+      - MTX_PLAYBACKALLOWORIGIN=*
+      - MTX_PATHS_ALL_RECORD=yes
+      - MTX_PATHS_ALL_RECORDPATH=/recordings/%path/%Y-%m-%d_%H-%M-%S-%f
+      - MTX_PATHS_ALL_RECORDFORMAT=fmp4
+      - MTX_PATHS_ALL_RECORDSEGMENTDURATION=30m
+      - MTX_PATHS_ALL_RECORDDELETEAFTER=168h
+    volumes:
+      - ./recordings:/recordings
     ports:
       - "1935:1935"
     networks:
